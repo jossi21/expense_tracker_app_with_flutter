@@ -9,7 +9,7 @@ class ExpensesCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: EdgeInsets.all(20),
         child: Column(
           children: [
             Text(

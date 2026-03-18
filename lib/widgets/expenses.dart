@@ -1,3 +1,4 @@
+import 'package:expense_tracker/widgets/add_expense.dart';
 import 'package:expense_tracker/widgets/expenses_list/expenses_list.dart';
 import 'package:expense_tracker/models/expense.dart';
 import 'package:flutter/material.dart';
@@ -11,26 +12,22 @@ class Expenses extends StatefulWidget {
 }
 
 class _ExpensesState extends State<Expenses> {
-  final List<Expense> _expensesData = [
-    Expense(
-      title: "Flutter Course",
-      amount: 12.45,
-      date: DateTime.now(),
-      category: Category.work,
-    ),
-    Expense(
-      title: "Cinema",
-      amount: 20.460,
-      date: DateTime.now(),
-      category: Category.leisure,
-    ),
-    Expense(
-      title: "chicken",
-      amount: 120.34,
-      date: DateTime.now(),
-      category: Category.food,
-    ),
-  ];
+  final List<Expense> _expensesData = [];
+
+  void addExpense() {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      context: context,
+      builder: (ctx) => AddExpense(onAddNewExpense: addNewExpense),
+    );
+  }
+
+  void addNewExpense(Expense newExpense) {
+    setState(() {
+      _expensesData.add(newExpense);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,7 +36,7 @@ class _ExpensesState extends State<Expenses> {
         title: Text("Flutter expenseTracker"),
         actions: [
           IconButton(
-            onPressed: () {},
+            onPressed: addExpense,
             icon: Icon(Icons.add),
             style: IconButton.styleFrom(foregroundColor: Colors.white),
           ),

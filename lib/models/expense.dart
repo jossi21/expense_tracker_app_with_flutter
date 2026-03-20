@@ -32,3 +32,24 @@ class Expense {
     return formatter.format(date);
   }
 }
+
+// chart class
+class ExpenseChart {
+  const ExpenseChart({required this.category, required this.expenses});
+
+  ExpenseChart.forCategory(List<Expense> allExpenses, this.category)
+    : expenses = allExpenses
+          .where((expense) => expense.category == category)
+          .toList();
+  final Category category;
+  final List<Expense> expenses;
+
+  double get totalExpense {
+    double sum = 0;
+    for (final expense in expenses) {
+      sum = sum + expense.amount;
+    }
+
+    return sum;
+  }
+}

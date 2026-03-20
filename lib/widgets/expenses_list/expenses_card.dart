@@ -11,14 +11,11 @@ class ExpensesCard extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.all(20),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               expensesCard.title,
-              style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-              ),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
               textAlign: TextAlign.start,
             ),
             SizedBox(height: 4),
